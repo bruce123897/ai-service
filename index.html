@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bruce · 个人 AI 订阅与配置服务</title>
+  <meta name="description" content="ChatGPT Plus 与 Gemini Pro 独立账号正规直充、从零远程一条龙配置、AI 使用疑难排错。累计真实交付 50+ 单。" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-soft: #f3f2ee;
+      --border: rgba(20, 20, 22, 0.08);
+      --border-strong: rgba(20, 20, 22, 0.16);
+      --ink: #141416;
+      --ink-2: #575752;
+      --ink-3: #8a8a83;
+      --ok: #15803d;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 1px 2px rgba(20, 20, 22, 0.03), 0 4px 14px rgba(20, 20, 22, 0.025);
+      --shadow-hover: 0 4px 12px rgba(20, 20, 22, 0.05), 0 14px 32px rgba(20, 20, 22, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* Sticky frosted top navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.82);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.28s var(--ease), background-color 0.28s var(--ease);
+    }
+
+    .nav.scrolled {
+      border-bottom-color: var(--border);
+      background: rgba(250, 249, 246, 0.92);
+    }
+
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      height: 62px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 650;
+      font-size: 15.5px;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.26s var(--ease);
+    }
+
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .nav-cta:active {
+      transform: scale(0.97);
+    }
+
+    .nav-cta.copied {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    /* Container & sections */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 86px 0 64px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 20px;
+      letter-spacing: 0.01em;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
+    }
+
+    .hero-title {
+      margin: 0;
+      max-width: 680px;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin: 20px 0 32px;
+      max-width: 560px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 12px;
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(20, 20, 22, 0.16);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-primary.copied {
+      background: var(--ok);
+    }
+
+    .btn-secondary {
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), background-color 0.22s var(--ease);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .mono {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      letter-spacing: 0.01em;
+    }
+
+    /* Trust strip */
+    .trust-strip {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .metric-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .metric-label {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* Section Headers */
+    .sec-head {
+      margin-bottom: 34px;
+    }
+
+    .sec-eyebrow {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: clamp(23px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .sec-sub {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+
+    /* Services grid */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease), border-color 0.32s var(--ease);
+    }
+
+    .svc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .svc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .svc-index {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svc-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svc-title {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .svc-lead {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .svc-list {
+      list-style: none;
+      margin: 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+      color: #323230;
+    }
+
+    .svc-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .check-ic {
+      flex: 0 0 15px;
+      height: 15px;
+      margin-top: 3px;
+      color: var(--ink);
+      opacity: 0.72;
+    }
+
+    .svc-note {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .svc-note-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 20px;
+    }
+
+    .svc-note strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Principles + Delivery stories */
+    .split-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .principle h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .principle p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease);
+    }
+
+    .story-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .story-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    .story-tag {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .story-quote {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #2b2b29;
+    }
+
+    /* FAQ smooth accordion (CSS Grid 0fr -> 1fr) */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
+    }
+
+    .faq-item.open {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 18px 20px;
+      border: none;
+      background: none;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-chevron {
+      flex: 0 0 18px;
+      height: 18px;
+      color: var(--ink-3);
+      transition: transform 0.32s var(--ease), color 0.24s var(--ease);
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--ink);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s var(--ease);
+    }
+
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .faq-body {
+      padding: 0 20px 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+
+    /* Closing Contact CTA */
+    .cta-section {
+      padding: 28px 0 84px;
+    }
+
+    .cta-box {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 44px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .cta-title {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .cta-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: #b5b5ae;
+      max-width: 480px;
+      line-height: 1.65;
+    }
+
+    .cta-right {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .cta-copy {
+      height: 48px;
+      padding: 0 22px;
+      border-radius: 12px;
+      border: none;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), color 0.22s var(--ease);
+    }
+
+    .cta-copy:hover {
+      transform: translateY(-1px);
+      background: #f2f2ee;
+    }
+
+    .cta-copy:active {
+      transform: scale(0.98);
+    }
+
+    .cta-copy.copied {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .cta-hint {
+      font-size: 12px;
+      color: #9b9b94;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 calc(32px + env(safe-area-inset-bottom, 0px));
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Scroll reveal (smooth progressive enhancement) */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .js-ready .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js-ready .reveal { opacity: 1; transform: none; transition: none; }
+      .svc-card, .story-card, .faq-panel, .faq-chevron, .btn-primary, .btn-secondary { transition: none; }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      background: rgba(20, 20, 22, 0.94);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .svc-grid {
+        grid-template-columns: 1fr;
+      }
+      .principles {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .stories-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 24px;
+      }
+      .cta-right {
+        align-items: flex-start;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        padding: 0 16px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .container {
+        padding: 0 18px;
+      }
+      section {
+        padding: 52px 0;
+      }
+      .hero {
+        padding: 48px 0 44px;
+      }
+      .trust-strip {
+        margin-top: 38px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 14px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-primary, .btn-secondary {
+        justify-content: center;
+      }
+      .cta-copy {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="topNav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Bruce · AI 服务</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#services">服务项目</a>
+        <a href="#trust">服务保障</a>
+        <a href="#stories">真实交付</a>
+        <a href="#faq">常见问答</a>
+      </nav>
+      <button type="button" class="nav-cta" data-copy-wx>
+        <span>复制微信</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-kicker reveal in-view">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>个人直营 · 正常接单中</span>
+        </div>
+        <h1 class="hero-title reveal in-view">把 AI 用顺手，<br />省下反复折腾的时间。</h1>
+        <p class="hero-desc reveal in-view">
+          专注 ChatGPT 与 Gemini 独立账号正规直充、从零远程配置以及日常使用排错。不卷低价，把服务做进整个订阅周期。
+        </p>
+        <div class="hero-actions reveal in-view">
+          <button type="button" class="btn-primary" data-copy-wx>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>复制微信号：<span class="mono">bruce_jaychou</span></span>
+          </button>
+          <a class="btn-secondary" href="#services">查看服务与收费</a>
+        </div>
+
+        <div class="trust-strip reveal in-view">
+          <div>
+            <div class="metric-val">50+ 单</div>
+            <div class="metric-label">累计真实交付记录</div>
+          </div>
+          <div>
+            <div class="metric-val">5 分钟内</div>
+            <div class="metric-label">纯代充常规完成时效</div>
+          </div>
+          <div>
+            <div class="metric-val">7 天免费</div>
+            <div class="metric-label">办会员后订阅问题咨询</div>
+          </div>
+          <div>
+            <div class="metric-val">30 天质保</div>
+            <div class="metric-label">订阅期掉订阅售后保障</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow">Services</div>
+          <h2 class="sec-title">三项核心服务，按需选择</h2>
+          <p class="sec-sub">收费清晰透明，没有隐形加价；所有会员均直接开通到你本人的独立账号。</p>
+        </div>
+
+        <div class="svc-grid">
+          <article class="svc-card reveal">
+            <div>
+              <div class="svc-top">
+                <span class="svc-index">01</span>
+                <span class="svc-price">135r / 月</span>
+              </div>
+              <h3 class="svc-title">ChatGPT Plus &amp; Gemini Pro 代充</h3>
+              <p class="svc-lead">独立账号正规直充，无需账号密码。</p>
+              <ul class="svc-list">
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>一卡一充，账号记录完全私有</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>常规 5 分钟内充好</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>含 7 天订阅问题免费咨询</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>含 30 天掉订阅质保</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="svc-card reveal">
+            <div>
+              <div class="svc-top">
+                <span class="svc-index">02</span>
+                <span class="svc-price">268r / 全包</span>
+              </div>
+              <h3 class="svc-title">ChatGPT / Gemini 一条龙</h3>
+              <p class="svc-lead">适合从零上手，约 30 分钟即可使用。</p>
+              <ul class="svc-list">
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>全程 UU 远程一对一配置</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>含 1 个月官方会员与电脑端调试</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>提供日常使用指导</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>含 7 天订阅免费咨询与 30 天质保</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="svc-card reveal">
+            <div>
+              <div class="svc-top">
+                <span class="svc-index">03</span>
+                <span class="svc-price">28.8r / 半小时</span>
+              </div>
+              <h3 class="svc-title">AI 疑难杂症咨询 / 排错</h3>
+              <p class="svc-lead">登录报错、客户端异常或使用疑问，按时间协助排查。</p>
+              <ul class="svc-list">
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>微信咨询或 UU 远程同价</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>排查报错与日常使用卡点</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>按时间计费，先付后查</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>尽力协助，不承诺包解决</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="svc-note reveal">
+          <div class="svc-note-row">
+            <span><strong>配套可选：</strong>谷歌账号代注册 · 可开正规发票。</span>
+            <span><strong>高阶档位：</strong>ChatGPT Pro / Gemini Ultra（按需询价）。</span>
+          </div>
+          <div class="svc-note-row">
+            <span><strong>对接对象：</strong>个人工作者 · 公司团队 · 高校课题组。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Principles -->
+    <section id="trust" class="split-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow">Principles</div>
+          <h2 class="sec-title">为什么不卷低价</h2>
+          <p class="sec-sub">服务不是在充值完成的那一秒结束，而是贯穿整个订阅周期。</p>
+        </div>
+
+        <div class="principles">
+          <div class="principle reveal">
+            <h3>保留精力，把售后兜住</h3>
+            <p>低价往往充完即失联。坚持正规一卡一充，只为订阅期内随时找得到人。</p>
+          </div>
+          <div class="principle reveal">
+            <h3>规则前置，边界清晰</h3>
+            <p>能保障的提前说清，不夸大、不画饼。</p>
+          </div>
+          <div class="principle reveal">
+            <h3>老带新享返利，长期做口碑</h3>
+            <p>老客户推荐朋友成功办理即享专属返利。</p>
+          </div>
+        </div>
+
+        <div id="stories" style="padding-top: 12px;">
+          <div class="sec-head reveal" style="margin-bottom: 22px;">
+            <div class="sec-eyebrow">Delivered</div>
+            <h2 class="sec-title">部分真实交付摘录</h2>
+            <p class="sec-sub">已做彻底隐私脱敏，以下均节选自真实交付与老客复购记录。</p>
+          </div>
+
+          <div class="stories-grid">
+            <div class="story-card reveal">
+              <div class="story-meta">
+                <span class="story-tag">老客整月复购 · 4 分钟充好</span>
+                <span>ChatGPT Plus</span>
+              </div>
+              <p class="story-quote">客户首月到期当天主动联系续费，发送凭证后 4 分钟完成续充，确认到账后立刻反馈“好的，谢谢，可以了”并顺带了解最新额度用法。</p>
+            </div>
+
+            <div class="story-card reveal">
+              <div class="story-meta">
+                <span class="story-tag">老客转介绍 · 口碑推荐</span>
+                <span>ChatGPT Plus</span>
+              </div>
+              <p class="story-quote">首单 4 分钟完成充值，客户当场评价“好快”；使用 20 天后主动把关系很好的朋友推过来办理，形成自然口碑复购。</p>
+            </div>
+
+            <div class="story-card reveal">
+              <div class="story-meta">
+                <span class="story-tag">纯代充交付 · 1 分钟完成</span>
+                <span>ChatGPT Plus</span>
+              </div>
+              <p class="story-quote">客户按指引提交文件后 1 分钟内完成会员开通，确认生效后主动询问下次续费方式，并顺带收到到期前刷新额度的小贴士。</p>
+            </div>
+
+            <div class="story-card reveal">
+              <div class="story-meta">
+                <span class="story-tag">一条龙远程 · 一次调通</span>
+                <span>268r 全包版</span>
+              </div>
+              <p class="story-quote">客户此前自行按网上教程折腾屡次卡壳，选择远程一条龙后约 30 分钟一次配齐客户端、基础设置与 Plus 会员，直接顺利上手。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="split-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow">FAQ</div>
+          <h2 class="sec-title">常见问题</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open reveal">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>代充需要提供账号密码吗？多久能充好？</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-inner">
+                <div class="faq-body">
+                  不需要账号密码，直接充进你的独立账号，按指引操作即可，常规 5 分钟内完成。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>办理会员后的咨询与质保怎么算？</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-inner">
+                <div class="faq-body">
+                  办理后 7 天内订阅相关问题免费咨询，30 天内提供掉订阅售后保障，具体规则成交时同步。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>28.8r / 半小时的咨询与排错怎么预约？包解决吗？</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-inner">
+                <div class="faq-body">
+                  简述问题、约好时间后开始排查（文字/语音与远程同价）。按时间成本计费，尽力协助但不承诺包解决。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>可以开发票吗？</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-inner">
+                <div class="faq-body">
+                  可以开具正规发票，支持个人、公司及高校课题组报销。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>老客户推荐朋友过来有优惠吗？</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-inner">
+                <div class="faq-body">
+                  有，老带新享返利，成交时一并同步。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section id="contact" class="cta-section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <h2 class="cta-title">需要代充、一条龙或排错？</h2>
+            <p class="cta-desc">面向个人工作者、公司与高校课题组，说明需求后会第一时间回复。</p>
+          </div>
+          <div class="cta-right">
+            <button type="button" class="cta-copy" data-copy-wx>
+              <span>微信号：<span class="mono">bruce_jaychou</span></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+            <span class="cta-hint">点击一键复制 · 添加时备注「代充 / 一条龙 / 咨询」</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Bruce · 个人 AI 订阅与配置服务</span>
+      <span>微信号：<span class="mono">bruce_jaychou</span></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var WECHAT_ID = "bruce_jaychou";
+      var toastEl = document.getElementById("toast");
+      var topNav = document.getElementById("topNav");
+      var toastTimer = null;
+
+      // Enable reveal transitions safely after JS starts
+      document.documentElement.className = "js-ready";
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.className = "toast show";
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.className = "toast";
+        }, 2000);
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e1) {}
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function markBtnCopied(btn) {
+        var origHtml = btn.getAttribute("data-orig-html");
+        if (!origHtml) {
+          origHtml = btn.innerHTML;
+          btn.setAttribute("data-orig-html", origHtml);
+        }
+        var baseCls = btn.getAttribute("data-base-cls");
+        if (!baseCls) {
+          baseCls = btn.className;
+          btn.setAttribute("data-base-cls", baseCls);
+        }
+        btn.className = baseCls + " copied";
+        btn.innerHTML = "<span>✓ 已复制 " + WECHAT_ID + "</span>";
+        if (btn._copyTimer) clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () {
+          btn.className = baseCls;
+          btn.innerHTML = origHtml;
+          btn._copyTimer = null;
+        }, 1800);
+        showToast("微信号已复制：" + WECHAT_ID + "，去微信粘贴添加即可");
+      }
+
+      function handleCopyWechat(btn) {
+        if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === "function") {
+          try {
+            navigator.clipboard.writeText(WECHAT_ID).then(
+              function () { markBtnCopied(btn); },
+              function () {
+                if (fallbackCopy(WECHAT_ID)) markBtnCopied(btn);
+                else showToast("微信号：" + WECHAT_ID + "（请手动复制）");
+              }
+            );
+            return;
+          } catch (e) {}
+        }
+        if (fallbackCopy(WECHAT_ID)) {
+          markBtnCopied(btn);
+        } else {
+          showToast("微信号：" + WECHAT_ID + "（请手动复制）");
+        }
+      }
+
+      var copyBtns = document.querySelectorAll("[data-copy-wx]");
+      for (var i = 0; i < copyBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            handleCopyWechat(btn);
+          });
+        })(copyBtns[i]);
+      }
+
+      // Smooth FAQ accordion
+      var faqItems = document.querySelectorAll(".faq-item");
+      for (var j = 0; j < faqItems.length; j++) {
+        (function (item) {
+          var trigger = item.querySelector(".faq-trigger");
+          if (!trigger) return;
+          trigger.addEventListener("click", function () {
+            var isOpen = item.className.indexOf("open") !== -1;
+            if (isOpen) {
+              item.className = item.className.replace(/\bopen\b/g, "").replace(/\s+/g, " ").trim();
+              trigger.setAttribute("aria-expanded", "false");
+            } else {
+              item.className = item.className + " open";
+              trigger.setAttribute("aria-expanded", "true");
+            }
+          });
+        })(faqItems[j]);
+      }
+
+      // Scroll navbar shadow & active nav link
+      var navLinks = document.querySelectorAll(".nav-links a");
+      var sectionIds = ["services", "trust", "stories", "faq"];
+      var reveals = document.querySelectorAll(".reveal:not(.in-view)");
+
+      function revealEl(el) {
+        if (el.className.indexOf("in-view") === -1) {
+          el.className = el.className + " in-view";
+        }
+      }
+
+      function revealAllPending() {
+        for (var p = 0; p < reveals.length; p++) {
+          revealEl(reveals[p]);
+        }
+      }
+
+      function onScroll() {
+        if (topNav) {
+          topNav.className = window.scrollY > 12 ? "nav scrolled" : "nav";
+        }
+        var scrollPos = window.scrollY + 140;
+        var current = "";
+        for (var k = 0; k < sectionIds.length; k++) {
+          var sec = document.getElementById(sectionIds[k]);
+          if (sec) {
+            var top = sec.getBoundingClientRect().top + window.scrollY;
+            if (top <= scrollPos) {
+              current = sectionIds[k];
+            }
+          }
+        }
+        for (var m = 0; m < navLinks.length; m++) {
+          var href = navLinks[m].getAttribute("href") || "";
+          navLinks[m].className = href === "#" + current ? "active" : "";
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+          revealAllPending();
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Gentle scroll reveal with graceful fallback
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            for (var n = 0; n < entries.length; n++) {
+              if (entries[n].isIntersecting) {
+                revealEl(entries[n].target);
+                io.unobserve(entries[n].target);
+              }
+            }
+          },
+          { threshold: 0.02, rootMargin: "0px 0px -10px 0px" }
+        );
+        for (var r = 0; r < reveals.length; r++) {
+          io.observe(reveals[r]);
+        }
+      } else {
+        revealAllPending();
+      }
+    })();
+  </script>
+</body>
+</html>
