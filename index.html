@@ -341,7 +341,6 @@
       width: calc(100% - 28px);
       margin: 0 auto -14px;
       padding: 13px 20px 24px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
       border-bottom: none;
       border-radius: 18px 18px 0 0;
       display: flex;
@@ -349,23 +348,27 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      color: rgba(255, 255, 255, 0.94);
       position: relative;
       z-index: 1;
-      transition: transform 0.28s var(--ease), filter 0.28s var(--ease), background-color 0.32s var(--ease);
+      transition: transform 0.28s var(--ease), background-color 0.28s var(--ease), border-color 0.28s var(--ease);
     }
 
     .wallet-deck[data-provider="chatgpt"] .wallet-back {
-      background: linear-gradient(135deg, #17233d 0%, #213a6e 100%);
+      background: linear-gradient(135deg, #f2f7ff 0%, #e7f0ff 100%);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      border-bottom: none;
+      color: #1e3a8a;
     }
 
     .wallet-deck[data-provider="gemini"] .wallet-back {
-      background: linear-gradient(135deg, #1b1b1e 0%, #2b2b30 100%);
+      background: linear-gradient(135deg, #f5f5f3 0%, #eeeeea 100%);
+      border: 1px solid rgba(20, 20, 22, 0.11);
+      border-bottom: none;
+      color: #18181b;
     }
 
     .wallet-back:hover {
       transform: translateY(-4px);
-      filter: brightness(1.08);
     }
 
     .wallet-back:active {
@@ -388,31 +391,45 @@
 
     .wallet-back-hint {
       font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.72);
       padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.14);
       white-space: nowrap;
+    }
+
+    .wallet-deck[data-provider="chatgpt"] .wallet-back-hint {
+      color: #2563eb;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+    }
+
+    .wallet-deck[data-provider="gemini"] .wallet-back-hint {
+      color: #575752;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(20, 20, 22, 0.1);
     }
 
     .wallet-back-price {
       font-size: 13.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.88);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      opacity: 0.86;
     }
 
     .wallet-front {
       position: relative;
       z-index: 2;
       background: var(--surface);
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(20, 20, 22, 0.11);
       border-radius: 22px;
-      box-shadow: 0 6px 24px rgba(20, 20, 22, 0.06), 0 1px 3px rgba(20, 20, 22, 0.04);
+      box-shadow: 0 8px 28px rgba(20, 20, 22, 0.055), 0 1px 3px rgba(20, 20, 22, 0.03);
       overflow: hidden;
-      transition: box-shadow 0.3s var(--ease);
+      transition: box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+
+    .wallet-deck[data-provider="gemini"] .wallet-front {
+      border-color: rgba(37, 99, 235, 0.18);
+      box-shadow: 0 8px 28px rgba(37, 99, 235, 0.065), 0 1px 3px rgba(20, 20, 22, 0.03);
     }
 
     .wallet-front.swapping {
@@ -426,21 +443,24 @@
 
     .wallet-head {
       padding: 20px 24px;
-      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      transition: background 0.34s var(--ease);
+      transition: background 0.32s var(--ease), border-color 0.32s var(--ease);
     }
 
     .wallet-deck[data-provider="chatgpt"] .wallet-head {
-      background: linear-gradient(135deg, #111113 0%, #1e1e22 100%);
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
     }
 
     .wallet-deck[data-provider="gemini"] .wallet-head {
-      background: linear-gradient(135deg, #131c31 0%, #1b2f59 60%, #23468a 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #f1f7ff 100%);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.13);
+      color: #0f172a;
     }
 
     .wallet-head-left {
@@ -451,24 +471,26 @@
     }
 
     .prov-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex: 0 0 36px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-      transition: background-color 0.28s var(--ease);
+      flex: 0 0 38px;
+      transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease);
     }
 
     .prov-badge.is-chatgpt {
-      background: #ffffff;
+      background: #f5f5f3;
+      border: 1px solid rgba(20, 20, 22, 0.08);
       color: #141416;
     }
 
     .prov-badge.is-gemini {
       background: #ffffff;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
       color: #2563eb;
     }
 
@@ -477,7 +499,8 @@
       height: 26px;
       border-radius: 7px;
       flex: 0 0 26px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(20, 20, 22, 0.07);
     }
 
     .wallet-title-row {
@@ -489,8 +512,12 @@
     .svc-index-light {
       font-size: 11.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.62);
+      color: var(--ink-3);
       font-variant-numeric: tabular-nums;
+    }
+
+    .wallet-deck[data-provider="gemini"] .svc-index-light {
+      color: #6082b6;
     }
 
     .wallet-title {
@@ -499,13 +526,13 @@
       font-weight: 650;
       letter-spacing: -0.015em;
       line-height: 1.25;
-      color: #ffffff;
+      color: var(--ink);
     }
 
     .wallet-sub {
       margin: 3px 0 0;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.72);
+      color: var(--ink-2);
       line-height: 1.4;
     }
 
@@ -514,9 +541,15 @@
       align-items: center;
       padding: 3px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #f3f3f0;
+      border: 1px solid rgba(20, 20, 22, 0.07);
       gap: 2px;
+      transition: background-color 0.26s var(--ease), border-color 0.26s var(--ease);
+    }
+
+    .wallet-deck[data-provider="gemini"] .prov-switch {
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.14);
     }
 
     .prov-tab {
@@ -525,22 +558,27 @@
       border-radius: 999px;
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.76);
+      color: var(--ink-2);
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: background-color 0.24s var(--ease), color 0.24s var(--ease), transform 0.18s var(--ease);
+      transition: background-color 0.24s var(--ease), color 0.24s var(--ease), box-shadow 0.24s var(--ease);
     }
 
     .prov-tab:hover {
-      color: #ffffff;
+      color: var(--ink);
     }
 
     .prov-tab.active {
       background: #ffffff;
       color: var(--ink);
       font-weight: 600;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 1px 4px rgba(20, 20, 22, 0.09);
+    }
+
+    .wallet-deck[data-provider="gemini"] .prov-tab.active {
+      color: #1d4ed8;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.14);
     }
 
     .wallet-body {
@@ -585,14 +623,14 @@
 
     .plan-card.selected {
       background: #ffffff;
-      border-color: #141416;
-      box-shadow: 0 0 0 2px rgba(20, 20, 22, 0.08), 0 6px 16px rgba(20, 20, 22, 0.06);
+      border-color: #27272a;
+      box-shadow: 0 0 0 2px rgba(20, 20, 22, 0.06), 0 6px 16px rgba(20, 20, 22, 0.05);
     }
 
     .wallet-deck[data-provider="gemini"] .plan-card.selected {
       background: #f8fbff;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.11), 0 6px 16px rgba(37, 99, 235, 0.06);
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12), 0 6px 16px rgba(37, 99, 235, 0.06);
     }
 
     .plan-top {
@@ -620,12 +658,12 @@
     }
 
     .plan-card.selected .plan-badge {
-      background: #141416;
-      color: #ffffff;
+      background: #ecece9;
+      color: #18181b;
     }
 
     .wallet-deck[data-provider="gemini"] .plan-card.selected .plan-badge {
-      background: rgba(37, 99, 235, 0.11);
+      background: rgba(59, 130, 246, 0.12);
       color: #1d4ed8;
     }
 
@@ -660,26 +698,31 @@
       margin-top: 16px;
       padding: 11px 14px;
       border-radius: 11px;
-      background: var(--surface-soft);
+      background: #f7f7f5;
       font-size: 13px;
       color: var(--ink-2);
       display: flex;
       align-items: center;
       gap: 8px;
       line-height: 1.5;
+      transition: background-color 0.25s var(--ease);
+    }
+
+    .wallet-deck[data-provider="gemini"] .wallet-guarantee {
+      background: #f3f8ff;
     }
 
     .wallet-guarantee-dot {
       width: 6px;
       height: 6px;
       border-radius: 999px;
-      background: #141416;
+      background: #52525b;
       flex: 0 0 6px;
       transition: background-color 0.25s var(--ease);
     }
 
     .wallet-deck[data-provider="gemini"] .wallet-guarantee-dot {
-      background: #2563eb;
+      background: #3b82f6;
     }
 
     .wallet-ticket {
@@ -732,31 +775,37 @@
       height: 42px;
       padding: 0 20px;
       border-radius: 11px;
-      border: none;
-      background: #141416;
-      color: #ffffff;
+      border: 1px solid #d4d4cf;
+      background: #ffffff;
+      color: #18181b;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.2s var(--ease), background-color 0.24s var(--ease), box-shadow 0.2s var(--ease);
+      box-shadow: 0 1px 2px rgba(20, 20, 22, 0.04);
+      transition: transform 0.2s var(--ease), background-color 0.24s var(--ease), border-color 0.24s var(--ease), color 0.24s var(--ease), box-shadow 0.2s var(--ease);
     }
 
     .ticket-btn:hover {
-      background: #2a2a2e;
+      background: #f5f5f3;
+      border-color: #18181b;
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(20, 20, 22, 0.16);
+      box-shadow: 0 4px 12px rgba(20, 20, 22, 0.07);
     }
 
     .wallet-deck[data-provider="gemini"] .ticket-btn {
-      background: #1d5bd6;
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.18);
     }
 
     .wallet-deck[data-provider="gemini"] .ticket-btn:hover {
-      background: #1749b0;
-      box-shadow: 0 6px 16px rgba(29, 91, 214, 0.24);
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
     }
 
     .ticket-btn:active {
@@ -766,6 +815,8 @@
     .ticket-btn.copied,
     .wallet-deck[data-provider="gemini"] .ticket-btn.copied {
       background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
     }
 
     .rate-disclaimer {
@@ -1048,10 +1099,12 @@
     }
 
     .cta-box {
-      background: var(--ink);
-      color: #ffffff;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid rgba(20, 20, 22, 0.1);
+      box-shadow: 0 8px 28px rgba(20, 20, 22, 0.045), 0 1px 3px rgba(20, 20, 22, 0.03);
       border-radius: 24px;
-      padding: 44px 40px;
+      padding: 40px 38px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1064,12 +1117,13 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
+      color: var(--ink);
     }
 
     .cta-desc {
       margin: 0;
       font-size: 14.5px;
-      color: #b5b5ae;
+      color: var(--ink-2);
       max-width: 480px;
       line-height: 1.65;
     }
@@ -1086,8 +1140,8 @@
       height: 48px;
       padding: 0 22px;
       border-radius: 12px;
-      border: none;
-      background: #ffffff;
+      border: 1px solid #d4d4cf;
+      background: var(--bg);
       color: var(--ink);
       font-size: 15px;
       font-weight: 600;
@@ -1095,12 +1149,13 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), color 0.22s var(--ease);
+      transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
     }
 
     .cta-copy:hover {
       transform: translateY(-1px);
-      background: #f2f2ee;
+      background: #ffffff;
+      border-color: var(--ink);
     }
 
     .cta-copy:active {
@@ -1109,12 +1164,13 @@
 
     .cta-copy.copied {
       background: var(--ok);
+      border-color: var(--ok);
       color: #ffffff;
     }
 
     .cta-hint {
       font-size: 12px;
-      color: #9b9b94;
+      color: var(--ink-3);
     }
 
     /* Footer */
