@@ -332,10 +332,440 @@
       color: var(--ink-2);
     }
 
-    /* Services grid */
+    /* Interactive AI Recharge Wallet Deck (ChatGPT <-> Gemini) */
+    .wallet-deck {
+      margin-bottom: 18px;
+    }
+
+    .wallet-back {
+      width: calc(100% - 28px);
+      margin: 0 auto -14px;
+      padding: 13px 20px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: none;
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.94);
+      position: relative;
+      z-index: 1;
+      transition: transform 0.28s var(--ease), filter 0.28s var(--ease), background-color 0.32s var(--ease);
+    }
+
+    .wallet-deck[data-provider="chatgpt"] .wallet-back {
+      background: linear-gradient(135deg, #271f42 0%, #1d1733 100%);
+    }
+
+    .wallet-deck[data-provider="gemini"] .wallet-back {
+      background: linear-gradient(135deg, #1a352b 0%, #12261f 100%);
+    }
+
+    .wallet-back:hover {
+      transform: translateY(-4px);
+      filter: brightness(1.08);
+    }
+
+    .wallet-back:active {
+      transform: translateY(-1px);
+    }
+
+    .wallet-back-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .wallet-back-name {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .wallet-back-hint {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+    }
+
+    .wallet-back-price {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .wallet-front {
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 6px 24px rgba(20, 20, 22, 0.06), 0 1px 3px rgba(20, 20, 22, 0.04);
+      overflow: hidden;
+      transition: box-shadow 0.3s var(--ease);
+    }
+
+    .wallet-front.swapping {
+      animation: deckSwap 0.34s var(--ease);
+    }
+
+    @keyframes deckSwap {
+      0% { opacity: 0.55; transform: translateY(8px) scale(0.992); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wallet-head {
+      padding: 20px 24px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: background 0.34s var(--ease);
+    }
+
+    .wallet-deck[data-provider="chatgpt"] .wallet-head {
+      background: linear-gradient(135deg, #132820 0%, #1b382d 100%);
+    }
+
+    .wallet-deck[data-provider="gemini"] .wallet-head {
+      background: linear-gradient(135deg, #1d1736 0%, #2a214d 100%);
+    }
+
+    .wallet-head-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .prov-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 34px;
+      color: #ffffff;
+    }
+
+    .wallet-back .prov-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      flex: 0 0 26px;
+    }
+
+    .wallet-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .svc-index-light {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.62);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wallet-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .wallet-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.4;
+    }
+
+    .prov-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 2px;
+    }
+
+    .prov-tab {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.24s var(--ease), color 0.24s var(--ease), transform 0.18s var(--ease);
+    }
+
+    .prov-tab:hover {
+      color: #ffffff;
+    }
+
+    .prov-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .wallet-body {
+      padding: 22px 24px 20px;
+    }
+
+    .plan-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .plan-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .plan-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .plan-card {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      padding: 16px 16px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), background-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .plan-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+      transform: translateY(-2px);
+    }
+
+    .plan-card.selected {
+      background: var(--surface);
+      border-color: #154d38;
+      box-shadow: 0 0 0 3px rgba(21, 77, 56, 0.09), 0 6px 16px rgba(20, 20, 22, 0.05);
+    }
+
+    .wallet-deck[data-provider="gemini"] .plan-card.selected {
+      border-color: #4c3b91;
+      box-shadow: 0 0 0 3px rgba(76, 59, 145, 0.1), 0 6px 16px rgba(20, 20, 22, 0.05);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .plan-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .plan-card.selected .plan-badge {
+      background: rgba(21, 77, 56, 0.1);
+      color: #154d38;
+    }
+
+    .wallet-deck[data-provider="gemini"] .plan-card.selected .plan-badge {
+      background: rgba(76, 59, 145, 0.11);
+      color: #4c3b91;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plan-price {
+      font-size: 24px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .plan-unit {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    .plan-desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .wallet-guarantee {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .wallet-guarantee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--ok);
+      flex: 0 0 6px;
+    }
+
+    .wallet-ticket {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ticket-label {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .ticket-val {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 15px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ticket-val strong {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .ticket-dot {
+      color: var(--ink-3);
+    }
+
+    .ticket-unit {
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .ticket-btn {
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 11px;
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .ticket-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(20, 20, 22, 0.14);
+    }
+
+    .ticket-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ticket-btn.copied {
+      background: var(--ok);
+    }
+
+    .rate-disclaimer {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nojs-gemini-fallback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    /* Secondary services grid (2 cards) */
     .svc-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
 
@@ -725,6 +1155,9 @@
 
     /* Responsive */
     @media (max-width: 860px) {
+      .plan-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .svc-grid {
         grid-template-columns: 1fr;
       }
@@ -775,6 +1208,37 @@
         justify-content: center;
       }
       .cta-copy {
+        width: 100%;
+        justify-content: center;
+      }
+      .wallet-back {
+        width: calc(100% - 16px);
+        padding: 11px 14px 20px;
+      }
+      .wallet-head {
+        padding: 16px 16px;
+      }
+      .wallet-body {
+        padding: 16px 16px 16px;
+      }
+      .plan-grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+      .plan-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .plan-card {
+        padding: 13px 13px 12px;
+      }
+      .plan-price {
+        font-size: 21px;
+      }
+      .wallet-ticket {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .ticket-btn {
         width: 100%;
         justify-content: center;
       }
@@ -846,45 +1310,131 @@
       <div class="container">
         <div class="sec-head reveal">
           <div class="sec-eyebrow">Services</div>
-          <h2 class="sec-title">三项核心服务，按需选择</h2>
-          <p class="sec-sub">收费清晰透明，没有隐形加价；所有会员均直接开通到你本人的独立账号。</p>
+          <h2 class="sec-title">核心服务与报价</h2>
+          <p class="sec-sub">收费清晰透明，点击切换 ChatGPT 与 Gemini 档位查看对应价格。</p>
+        </div>
+
+        <!-- 01 Interactive Stacked Provider Deck -->
+        <div class="wallet-deck reveal" id="rechargeDeck" data-provider="chatgpt">
+          <button type="button" class="wallet-back" id="walletBack" aria-label="点击切换 AI 平台">
+            <span class="wallet-back-left">
+              <span class="prov-badge" id="backIcon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>
+              </span>
+              <span class="wallet-back-name" id="backName">Gemini</span>
+              <span class="wallet-back-hint">点击切换 ⇅</span>
+            </span>
+            <span class="wallet-back-price" id="backPrice">￥138/月起</span>
+          </button>
+
+          <div class="wallet-front" id="walletFront">
+            <div class="wallet-head" id="walletHead">
+              <div class="wallet-head-left">
+                <span class="prov-badge" id="frontIcon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 10.5c1-2 3-3 5-2.5 2 .5 3 2.5 2.5 4.5-.5 2-2.5 3-4.5 2.5"/><path d="M15.5 13.5c-1 2-3 3-5 2.5-2-.5-3-2.5-2.5-4.5"/></svg>
+                </span>
+                <div>
+                  <div class="wallet-title-row">
+                    <span class="svc-index-light">01</span>
+                    <h3 class="wallet-title" id="frontTitle">ChatGPT 充值</h3>
+                  </div>
+                  <p class="wallet-sub" id="frontSub">独立账号正规直充 · 无需账号密码</p>
+                </div>
+              </div>
+              <div class="prov-switch" role="tablist" aria-label="切换 ChatGPT 或 Gemini">
+                <button type="button" class="prov-tab active" role="tab" aria-selected="true" data-switch="chatgpt">ChatGPT</button>
+                <button type="button" class="prov-tab" role="tab" aria-selected="false" data-switch="gemini">Gemini</button>
+              </div>
+            </div>
+
+            <div class="wallet-body">
+              <div class="plan-grid cols-4" id="planGrid" role="radiogroup" aria-label="选择充值档位">
+                <button type="button" class="plan-card selected" role="radio" aria-checked="true" data-plan="gpt-plus">
+                  <div class="plan-top">
+                    <span class="plan-name">Plus</span>
+                    <span class="plan-badge">主力</span>
+                  </div>
+                  <div class="plan-price-row">
+                    <span class="plan-price">￥135</span>
+                    <span class="plan-unit">/月</span>
+                  </div>
+                  <div class="plan-desc">日常高频 · 常规 5 分钟内充好</div>
+                </button>
+                <button type="button" class="plan-card" role="radio" aria-checked="false" data-plan="gpt-pro100">
+                  <div class="plan-top">
+                    <span class="plan-name">Pro 100</span>
+                    <span class="plan-badge">进阶</span>
+                  </div>
+                  <div class="plan-price-row">
+                    <span class="plan-price">￥680</span>
+                    <span class="plan-unit">/月</span>
+                  </div>
+                  <div class="plan-desc">面向更大额度与多任务需求</div>
+                </button>
+                <button type="button" class="plan-card" role="radio" aria-checked="false" data-plan="gpt-pro200">
+                  <div class="plan-top">
+                    <span class="plan-name">Pro 200</span>
+                    <span class="plan-badge">高阶</span>
+                  </div>
+                  <div class="plan-price-row">
+                    <span class="plan-price">￥1,280</span>
+                    <span class="plan-unit">/月</span>
+                  </div>
+                  <div class="plan-desc">深度科研与重度工作流</div>
+                </button>
+                <button type="button" class="plan-card" role="radio" aria-checked="false" data-plan="gpt-pro500">
+                  <div class="plan-top">
+                    <span class="plan-name">Pro 500</span>
+                    <span class="plan-badge">顶配</span>
+                  </div>
+                  <div class="plan-price-row">
+                    <span class="plan-price">￥3,280</span>
+                    <span class="plan-unit">/月</span>
+                  </div>
+                  <div class="plan-desc">超大任务与团队级需求</div>
+                </button>
+              </div>
+
+              <noscript>
+                <div class="nojs-gemini-fallback">
+                  <strong>Gemini 充值（月付 · 质保订阅 30 天，掉订阅按天数补差价）：</strong>
+                  Pro ￥138/月 · Ultra 5x ￥720/月 · Ultra 20x ￥1,400/月
+                </div>
+              </noscript>
+
+              <div class="wallet-guarantee" id="walletGuarantee">
+                <span class="wallet-guarantee-dot" aria-hidden="true"></span>
+                <span id="guaranteeText">一卡一充 · 账号记录私有 · 含 7 天订阅问题免费咨询与 30 天掉订阅质保</span>
+              </div>
+
+              <div class="wallet-ticket">
+                <div class="ticket-left">
+                  <span class="ticket-label">当前已选方案</span>
+                  <div class="ticket-val">
+                    <span id="selectedPlanName">ChatGPT Plus</span>
+                    <span class="ticket-dot" aria-hidden="true">·</span>
+                    <strong id="selectedPlanPrice">￥135</strong><span class="ticket-unit">/月</span>
+                  </div>
+                </div>
+                <button type="button" class="ticket-btn" id="ticketCopyBtn" data-copy-wx data-copy-note="ChatGPT Plus（￥135/月）">
+                  <span>复制微信咨询此方案</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rate-disclaimer">
+            <span>注：价格随汇率波动，以实际报价为准。</span>
+            <span>点击上方叠卡或右上角标签可切换 ChatGPT / Gemini</span>
+          </div>
         </div>
 
         <div class="svc-grid">
           <article class="svc-card reveal">
             <div>
               <div class="svc-top">
-                <span class="svc-index">01</span>
-                <span class="svc-price">135r / 月</span>
-              </div>
-              <h3 class="svc-title">ChatGPT Plus &amp; Gemini Pro 代充</h3>
-              <p class="svc-lead">独立账号正规直充，无需账号密码。</p>
-              <ul class="svc-list">
-                <li>
-                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
-                  <span>一卡一充，账号记录完全私有</span>
-                </li>
-                <li>
-                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
-                  <span>常规 5 分钟内充好</span>
-                </li>
-                <li>
-                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
-                  <span>含 7 天订阅问题免费咨询</span>
-                </li>
-                <li>
-                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
-                  <span>含 30 天掉订阅质保</span>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="svc-card reveal">
-            <div>
-              <div class="svc-top">
                 <span class="svc-index">02</span>
-                <span class="svc-price">268r / 全包</span>
+                <span class="svc-price">￥268 / 全包</span>
               </div>
               <h3 class="svc-title">ChatGPT / Gemini 一条龙</h3>
               <p class="svc-lead">适合从零上手，约 30 分钟即可使用。</p>
@@ -913,7 +1463,7 @@
             <div>
               <div class="svc-top">
                 <span class="svc-index">03</span>
-                <span class="svc-price">28.8r / 半小时</span>
+                <span class="svc-price">￥28.8 / 半小时</span>
               </div>
               <h3 class="svc-title">AI 疑难杂症咨询 / 排错</h3>
               <p class="svc-lead">登录报错、客户端异常或使用疑问，按时间协助排查。</p>
@@ -942,9 +1492,6 @@
         <div class="svc-note reveal">
           <div class="svc-note-row">
             <span><strong>配套可选：</strong>谷歌账号代注册 · 可开正规发票。</span>
-            <span><strong>高阶档位：</strong>ChatGPT Pro / Gemini Ultra（按需询价）。</span>
-          </div>
-          <div class="svc-note-row">
             <span><strong>对接对象：</strong>个人工作者 · 公司团队 · 高校课题组。</span>
           </div>
         </div>
@@ -1010,7 +1557,7 @@
             <div class="story-card reveal">
               <div class="story-meta">
                 <span class="story-tag">一条龙远程 · 一次调通</span>
-                <span>268r 全包版</span>
+                <span>￥268 全包版</span>
               </div>
               <p class="story-quote">客户此前自行按网上教程折腾屡次卡壳，选择远程一条龙后约 30 分钟一次配齐客户端、基础设置与 Plus 会员，直接顺利上手。</p>
             </div>
@@ -1050,7 +1597,7 @@
             <div class="faq-panel">
               <div class="faq-inner">
                 <div class="faq-body">
-                  办理后 7 天内订阅相关问题免费咨询，30 天内提供掉订阅售后保障，具体规则成交时同步。
+                  办理后 7 天内订阅相关问题免费咨询，30 天内提供掉订阅售后保障（Gemini 掉订阅按天数补差价），具体规则成交时同步。
                 </div>
               </div>
             </div>
@@ -1058,7 +1605,7 @@
 
           <div class="faq-item reveal">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>28.8r / 半小时的咨询与排错怎么预约？包解决吗？</span>
+              <span>￥28.8 / 半小时的咨询与排错怎么预约？包解决吗？</span>
               <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"></path></svg>
             </button>
             <div class="faq-panel">
@@ -1187,7 +1734,12 @@
           btn.innerHTML = origHtml;
           btn._copyTimer = null;
         }, 1800);
-        showToast("微信号已复制：" + WECHAT_ID + "，去微信粘贴添加即可");
+        var note = btn.getAttribute("data-copy-note");
+        if (note) {
+          showToast("微信号已复制：" + WECHAT_ID + "（可备注：" + note + "）");
+        } else {
+          showToast("微信号已复制：" + WECHAT_ID + "，去微信粘贴添加即可");
+        }
       }
 
       function handleCopyWechat(btn) {
@@ -1218,6 +1770,167 @@
           });
         })(copyBtns[i]);
       }
+
+      // Interactive ChatGPT <-> Gemini Stacked Wallet Deck
+      var PROVIDERS = {
+        chatgpt: {
+          key: "chatgpt",
+          title: "ChatGPT 充值",
+          shortName: "ChatGPT",
+          sub: "独立账号正规直充 · 无需账号密码",
+          startPrice: "￥135/月起",
+          guarantee: "一卡一充 · 账号记录私有 · 含 7 天订阅问题免费咨询与 30 天掉订阅质保",
+          colsClass: "cols-4",
+          iconHtml: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 10.5c1-2 3-3 5-2.5 2 .5 3 2.5 2.5 4.5-.5 2-2.5 3-4.5 2.5"/><path d="M15.5 13.5c-1 2-3 3-5 2.5-2-.5-3-2.5-2.5-4.5"/></svg>',
+          backIconHtml: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 10.5c1-2 3-3 5-2.5 2 .5 3 2.5 2.5 4.5"/></svg>',
+          plans: [
+            { id: "gpt-plus", name: "Plus", badge: "主力", price: "￥135", unit: "/月", desc: "日常高频 · 常规 5 分钟内充好" },
+            { id: "gpt-pro100", name: "Pro 100", badge: "进阶", price: "￥680", unit: "/月", desc: "面向更大额度与多任务需求" },
+            { id: "gpt-pro200", name: "Pro 200", badge: "高阶", price: "￥1,280", unit: "/月", desc: "深度科研与重度工作流" },
+            { id: "gpt-pro500", name: "Pro 500", badge: "顶配", price: "￥3,280", unit: "/月", desc: "超大任务与团队级需求" }
+          ]
+        },
+        gemini: {
+          key: "gemini",
+          title: "Gemini 充值",
+          shortName: "Gemini",
+          sub: "月付官方订阅 · 质保订阅 30 天（掉订阅按天数补差价）",
+          startPrice: "￥138/月起",
+          guarantee: "质保订阅 30 天 · 掉订阅按天数补差价 · 含 7 天订阅问题免费咨询",
+          colsClass: "cols-3",
+          iconHtml: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>',
+          backIconHtml: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>',
+          plans: [
+            { id: "gem-pro", name: "Pro", badge: "月付", price: "￥138", unit: "/月", desc: "日常主力 · 官方月付订阅" },
+            { id: "gem-u5", name: "Ultra 5x", badge: "月付", price: "￥720", unit: "/月", desc: "高阶多任务与进阶配额" },
+            { id: "gem-u20", name: "Ultra 20x", badge: "月付", price: "￥1,400", unit: "/月", desc: "顶配超大额度与重度创作" }
+          ]
+        }
+      };
+
+      var deckEl = document.getElementById("rechargeDeck");
+      var backBtn = document.getElementById("walletBack");
+      var backIconEl = document.getElementById("backIcon");
+      var backNameEl = document.getElementById("backName");
+      var backPriceEl = document.getElementById("backPrice");
+      var frontEl = document.getElementById("walletFront");
+      var frontIconEl = document.getElementById("frontIcon");
+      var frontTitleEl = document.getElementById("frontTitle");
+      var frontSubEl = document.getElementById("frontSub");
+      var planGridEl = document.getElementById("planGrid");
+      var guaranteeEl = document.getElementById("guaranteeText");
+      var selNameEl = document.getElementById("selectedPlanName");
+      var selPriceEl = document.getElementById("selectedPlanPrice");
+      var ticketBtn = document.getElementById("ticketCopyBtn");
+      var provTabs = document.querySelectorAll("[data-switch]");
+
+      var currentProvider = "chatgpt";
+      var selectedPlanByProvider = { chatgpt: "gpt-plus", gemini: "gem-pro" };
+
+      function syncTicket(prov, plan) {
+        if (!prov || !plan) return;
+        var fullName = prov.shortName + " " + plan.name;
+        if (selNameEl) selNameEl.textContent = fullName;
+        if (selPriceEl) selPriceEl.textContent = plan.price;
+        if (ticketBtn) {
+          ticketBtn.setAttribute("data-copy-note", fullName + "（" + plan.price + plan.unit + "）");
+        }
+      }
+
+      function renderPlans(prov) {
+        if (!planGridEl) return;
+        planGridEl.className = "plan-grid " + prov.colsClass;
+        var activeId = selectedPlanByProvider[prov.key] || prov.plans[0].id;
+        var html = "";
+        var activePlan = prov.plans[0];
+        for (var idx = 0; idx < prov.plans.length; idx++) {
+          var pl = prov.plans[idx];
+          var isSel = pl.id === activeId;
+          if (isSel) activePlan = pl;
+          html +=
+            '<button type="button" class="plan-card' + (isSel ? " selected" : "") + '" role="radio" aria-checked="' + (isSel ? "true" : "false") + '" data-plan="' + pl.id + '">' +
+              '<div class="plan-top">' +
+                '<span class="plan-name">' + pl.name + '</span>' +
+                '<span class="plan-badge">' + pl.badge + '</span>' +
+              '</div>' +
+              '<div class="plan-price-row">' +
+                '<span class="plan-price">' + pl.price + '</span>' +
+                '<span class="plan-unit">' + pl.unit + '</span>' +
+              '</div>' +
+              '<div class="plan-desc">' + pl.desc + '</div>' +
+            '</button>';
+        }
+        planGridEl.innerHTML = html;
+        syncTicket(prov, activePlan);
+
+        var cards = planGridEl.querySelectorAll(".plan-card");
+        for (var c = 0; c < cards.length; c++) {
+          (function (card) {
+            card.addEventListener("click", function () {
+              var pid = card.getAttribute("data-plan");
+              selectedPlanByProvider[prov.key] = pid;
+              for (var q = 0; q < cards.length; q++) {
+                var match = cards[q] === card;
+                cards[q].className = match ? "plan-card selected" : "plan-card";
+                cards[q].setAttribute("aria-checked", match ? "true" : "false");
+              }
+              for (var s = 0; s < prov.plans.length; s++) {
+                if (prov.plans[s].id === pid) {
+                  syncTicket(prov, prov.plans[s]);
+                  break;
+                }
+              }
+            });
+          })(cards[c]);
+        }
+      }
+
+      function switchProvider(nextKey, animate) {
+        if (!PROVIDERS[nextKey] || !deckEl) return;
+        currentProvider = nextKey;
+        var front = PROVIDERS[nextKey];
+        var back = PROVIDERS[nextKey === "chatgpt" ? "gemini" : "chatgpt"];
+
+        deckEl.setAttribute("data-provider", nextKey);
+        if (backIconEl) backIconEl.innerHTML = back.backIconHtml;
+        if (backNameEl) backNameEl.textContent = back.shortName;
+        if (backPriceEl) backPriceEl.textContent = back.startPrice;
+        if (frontIconEl) frontIconEl.innerHTML = front.iconHtml;
+        if (frontTitleEl) frontTitleEl.textContent = front.title;
+        if (frontSubEl) frontSubEl.textContent = front.sub;
+        if (guaranteeEl) guaranteeEl.textContent = front.guarantee;
+
+        for (var t = 0; t < provTabs.length; t++) {
+          var isAct = provTabs[t].getAttribute("data-switch") === nextKey;
+          provTabs[t].className = isAct ? "prov-tab active" : "prov-tab";
+          provTabs[t].setAttribute("aria-selected", isAct ? "true" : "false");
+        }
+
+        renderPlans(front);
+
+        if (animate && frontEl) {
+          frontEl.className = "wallet-front";
+          void frontEl.offsetWidth;
+          frontEl.className = "wallet-front swapping";
+        }
+      }
+
+      if (backBtn) {
+        backBtn.addEventListener("click", function () {
+          switchProvider(currentProvider === "chatgpt" ? "gemini" : "chatgpt", true);
+        });
+      }
+      for (var t2 = 0; t2 < provTabs.length; t2++) {
+        (function (tab) {
+          tab.addEventListener("click", function () {
+            var target = tab.getAttribute("data-switch");
+            if (target && target !== currentProvider) {
+              switchProvider(target, true);
+            }
+          });
+        })(provTabs[t2]);
+      }
+      switchProvider("chatgpt", false);
 
       // Smooth FAQ accordion
       var faqItems = document.querySelectorAll(".faq-item");
