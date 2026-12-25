@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bruce · 个人 AI 订阅与配置服务</title>
-  <meta name="description" content="ChatGPT Plus 与 Gemini Pro 独立账号正规直充、从零远程一条龙配置、AI 使用疑难排错。累计真实交付 50+ 单。" />
+  <meta name="description" content="ChatGPT、Gemini 与 Grok 独立账号正规直充、ChatGPT 一条龙远程配置、AI 使用疑难排错。累计真实交付 50+ 单。" />
   <style>
     :root {
       --bg: #faf9f6;
@@ -338,9 +338,6 @@
     }
 
     .wallet-back {
-      width: calc(100% - 28px);
-      margin: 0 auto -14px;
-      padding: 13px 20px 24px;
       border-bottom: none;
       border-radius: 18px 18px 0 0;
       display: flex;
@@ -349,22 +346,42 @@
       gap: 12px;
       cursor: pointer;
       position: relative;
-      z-index: 1;
       transition: transform 0.28s var(--ease), background-color 0.28s var(--ease), border-color 0.28s var(--ease);
     }
 
-    .wallet-deck[data-provider="chatgpt"] .wallet-back {
+    .wallet-back-top {
+      width: calc(100% - 52px);
+      margin: 0 auto -15px;
+      padding: 11px 18px 23px;
+      z-index: 1;
+    }
+
+    .wallet-back-mid {
+      width: calc(100% - 24px);
+      margin: 0 auto -14px;
+      padding: 12px 20px 23px;
+      z-index: 2;
+    }
+
+    .wallet-back[data-target="chatgpt"] {
+      background: linear-gradient(135deg, #f5f5f3 0%, #eeeeea 100%);
+      border: 1px solid rgba(20, 20, 22, 0.11);
+      border-bottom: none;
+      color: #18181b;
+    }
+
+    .wallet-back[data-target="gemini"] {
       background: linear-gradient(135deg, #f2f7ff 0%, #e7f0ff 100%);
       border: 1px solid rgba(37, 99, 235, 0.18);
       border-bottom: none;
       color: #1e3a8a;
     }
 
-    .wallet-deck[data-provider="gemini"] .wallet-back {
-      background: linear-gradient(135deg, #f5f5f3 0%, #eeeeea 100%);
-      border: 1px solid rgba(20, 20, 22, 0.11);
+    .wallet-back[data-target="grok"] {
+      background: linear-gradient(135deg, #f4f5f7 0%, #eaedf1 100%);
+      border: 1px solid rgba(15, 23, 42, 0.12);
       border-bottom: none;
-      color: #18181b;
+      color: #111827;
     }
 
     .wallet-back:hover {
@@ -383,7 +400,7 @@
     }
 
     .wallet-back-name {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 650;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -396,13 +413,14 @@
       white-space: nowrap;
     }
 
-    .wallet-deck[data-provider="chatgpt"] .wallet-back-hint {
+    .wallet-back[data-target="gemini"] .wallet-back-hint {
       color: #2563eb;
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(37, 99, 235, 0.18);
     }
 
-    .wallet-deck[data-provider="gemini"] .wallet-back-hint {
+    .wallet-back[data-target="chatgpt"] .wallet-back-hint,
+    .wallet-back[data-target="grok"] .wallet-back-hint {
       color: #575752;
       background: rgba(255, 255, 255, 0.85);
       border: 1px solid rgba(20, 20, 22, 0.1);
@@ -418,7 +436,7 @@
 
     .wallet-front {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       background: var(--surface);
       border: 1px solid rgba(20, 20, 22, 0.11);
       border-radius: 22px;
@@ -430,6 +448,11 @@
     .wallet-deck[data-provider="gemini"] .wallet-front {
       border-color: rgba(37, 99, 235, 0.18);
       box-shadow: 0 8px 28px rgba(37, 99, 235, 0.065), 0 1px 3px rgba(20, 20, 22, 0.03);
+    }
+
+    .wallet-deck[data-provider="grok"] .wallet-front {
+      border-color: rgba(15, 23, 42, 0.13);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.055), 0 1px 3px rgba(15, 23, 42, 0.03);
     }
 
     .wallet-front.swapping {
@@ -463,6 +486,12 @@
       color: #0f172a;
     }
 
+    .wallet-deck[data-provider="grok"] .wallet-head {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f6f8 100%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+      color: #111827;
+    }
+
     .wallet-head-left {
       display: flex;
       align-items: center;
@@ -492,6 +521,12 @@
       border: 1px solid rgba(37, 99, 235, 0.16);
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
       color: #2563eb;
+    }
+
+    .prov-badge.is-grok {
+      background: #f3f4f6;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      color: #111827;
     }
 
     .wallet-back .prov-badge {
@@ -631,6 +666,25 @@
       background: #f8fbff;
       border-color: #3b82f6;
       box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12), 0 6px 16px rgba(37, 99, 235, 0.06);
+    }
+
+    .wallet-deck[data-provider="grok"] .plan-card.selected {
+      background: #ffffff;
+      border-color: #334155;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.07), 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .wallet-deck[data-provider="grok"] .plan-card.selected .plan-badge {
+      background: #eaecf0;
+      color: #111827;
+    }
+
+    .wallet-deck[data-provider="grok"] .wallet-guarantee {
+      background: #f5f6f8;
+    }
+
+    .wallet-deck[data-provider="grok"] .wallet-guarantee-dot {
+      background: #475569;
     }
 
     .plan-top {
@@ -1294,9 +1348,17 @@
         width: 100%;
         justify-content: center;
       }
-      .wallet-back {
+      .wallet-back-top {
+        width: calc(100% - 32px);
+        padding: 10px 14px 20px;
+      }
+      .wallet-back-mid {
         width: calc(100% - 16px);
         padding: 11px 14px 20px;
+      }
+      .prov-tab {
+        padding: 0 11px;
+        font-size: 12.5px;
       }
       .wallet-head {
         padding: 16px 16px;
@@ -1357,7 +1419,7 @@
         </div>
         <h1 class="hero-title reveal in-view">把 AI 用顺手，<br />省下反复折腾的时间。</h1>
         <p class="hero-desc reveal in-view">
-          专注 ChatGPT 与 Gemini 独立账号正规直充、从零远程配置以及日常使用排错。不卷低价，把服务做进整个订阅周期。
+          专注 ChatGPT、Gemini 与 Grok 独立账号正规直充、从零远程配置以及日常使用排错。不卷低价，把服务做进整个订阅周期。
         </p>
         <div class="hero-actions reveal in-view">
           <button type="button" class="btn-primary" data-copy-wx>
@@ -1394,20 +1456,31 @@
         <div class="sec-head reveal">
           <div class="sec-eyebrow">Services</div>
           <h2 class="sec-title">核心服务与报价</h2>
-          <p class="sec-sub">收费清晰透明，点击切换 ChatGPT 与 Gemini 档位查看对应价格。</p>
+          <p class="sec-sub">收费清晰透明，点击切换 ChatGPT、Gemini 与 Grok 档位查看对应价格。</p>
         </div>
 
-        <!-- 01 Interactive Stacked Provider Deck -->
+        <!-- 01 Interactive Stacked Provider Deck (ChatGPT / Gemini / Grok) -->
         <div class="wallet-deck reveal" id="rechargeDeck" data-provider="chatgpt">
-          <button type="button" class="wallet-back" id="walletBack" aria-label="点击切换 AI 平台">
+          <button type="button" class="wallet-back wallet-back-top" id="walletBack0" data-target="grok" aria-label="点击切换 Grok">
             <span class="wallet-back-left">
-              <span class="prov-badge is-gemini" id="backIcon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 296 298" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="gcb"><path d="M141.201 4.886c2.282-6.17 11.042-6.071 13.184.148l5.985 17.37a184.004 184.004 0 0 0 111.257 113.049l19.304 6.997c6.143 2.227 6.156 10.91.02 13.155l-19.35 7.082a184.001 184.001 0 0 0-109.495 109.385l-7.573 20.629c-2.241 6.105-10.869 6.121-13.133.025l-7.908-21.296a184 184 0 0 0-109.02-108.658l-19.698-7.239c-6.102-2.243-6.118-10.867-.025-13.132l20.083-7.467A183.998 183.998 0 0 0 133.291 26.28l7.91-21.394Z"/></clipPath><radialGradient id="grb" cx="32%" cy="18%" r="48%"><stop offset="0%" stop-color="#FA4340"/><stop offset="100%" stop-color="#FA4340" stop-opacity="0"/></radialGradient><radialGradient id="gyb" cx="13%" cy="53%" r="48%"><stop offset="0%" stop-color="#F6C013"/><stop offset="100%" stop-color="#F6C013" stop-opacity="0"/></radialGradient><radialGradient id="ggb" cx="38%" cy="86%" r="50%"><stop offset="0%" stop-color="#14BB69"/><stop offset="100%" stop-color="#14BB69" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#gcb)"><rect width="296" height="298" fill="#3186FF"/><rect width="296" height="298" fill="url(#grb)"/><rect width="296" height="298" fill="url(#gyb)"/><rect width="296" height="298" fill="url(#ggb)"/></g></svg>
+              <span class="prov-badge is-grok" id="backIcon0" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg>
               </span>
-              <span class="wallet-back-name" id="backName">Gemini</span>
+              <span class="wallet-back-name" id="backName0">Grok</span>
               <span class="wallet-back-hint">点击切换 ⇅</span>
             </span>
-            <span class="wallet-back-price" id="backPrice">￥138/月起</span>
+            <span class="wallet-back-price" id="backPrice0">￥228/月起</span>
+          </button>
+
+          <button type="button" class="wallet-back wallet-back-mid" id="walletBack1" data-target="gemini" aria-label="点击切换 Gemini">
+            <span class="wallet-back-left">
+              <span class="prov-badge is-gemini" id="backIcon1" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 296 298" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="gcb"><path d="M141.201 4.886c2.282-6.17 11.042-6.071 13.184.148l5.985 17.37a184.004 184.004 0 0 0 111.257 113.049l19.304 6.997c6.143 2.227 6.156 10.91.02 13.155l-19.35 7.082a184.001 184.001 0 0 0-109.495 109.385l-7.573 20.629c-2.241 6.105-10.869 6.121-13.133.025l-7.908-21.296a184 184 0 0 0-109.02-108.658l-19.698-7.239c-6.102-2.243-6.118-10.867-.025-13.132l20.083-7.467A183.998 183.998 0 0 0 133.291 26.28l7.91-21.394Z"/></clipPath><radialGradient id="grb" cx="32%" cy="18%" r="48%"><stop offset="0%" stop-color="#FA4340"/><stop offset="100%" stop-color="#FA4340" stop-opacity="0"/></radialGradient><radialGradient id="gyb" cx="13%" cy="53%" r="48%"><stop offset="0%" stop-color="#F6C013"/><stop offset="100%" stop-color="#F6C013" stop-opacity="0"/></radialGradient><radialGradient id="ggb" cx="38%" cy="86%" r="50%"><stop offset="0%" stop-color="#14BB69"/><stop offset="100%" stop-color="#14BB69" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#gcb)"><rect width="296" height="298" fill="#3186FF"/><rect width="296" height="298" fill="url(#grb)"/><rect width="296" height="298" fill="url(#gyb)"/><rect width="296" height="298" fill="url(#ggb)"/></g></svg>
+              </span>
+              <span class="wallet-back-name" id="backName1">Gemini</span>
+              <span class="wallet-back-hint">点击切换 ⇅</span>
+            </span>
+            <span class="wallet-back-price" id="backPrice1">￥138/月起</span>
           </button>
 
           <div class="wallet-front" id="walletFront">
@@ -1424,9 +1497,10 @@
                   <p class="wallet-sub" id="frontSub">独立账号正规直充 · 质保订阅 30 天（掉订阅按天数补差价）</p>
                 </div>
               </div>
-              <div class="prov-switch" role="tablist" aria-label="切换 ChatGPT 或 Gemini">
+              <div class="prov-switch" role="tablist" aria-label="切换 ChatGPT、Gemini 或 Grok">
                 <button type="button" class="prov-tab active" role="tab" aria-selected="true" data-switch="chatgpt">ChatGPT</button>
                 <button type="button" class="prov-tab" role="tab" aria-selected="false" data-switch="gemini">Gemini</button>
+                <button type="button" class="prov-tab" role="tab" aria-selected="false" data-switch="grok">Grok</button>
               </div>
             </div>
 
@@ -1481,7 +1555,9 @@
               <noscript>
                 <div class="nojs-gemini-fallback">
                   <strong>Gemini 充值（月付 · 质保订阅 30 天，掉订阅按天数补差价）：</strong>
-                  Pro ￥138/月 · Ultra 5x ￥720/月 · Ultra 20x ￥1,400/月
+                  Pro ￥138/月 · Ultra 5x ￥720/月 · Ultra 20x ￥1,400/月<br />
+                  <strong>Grok 充值（质保订阅）：</strong>
+                  Premium ￥228/月 · Super ￥728/月 · Ultra ￥1,488/月
                 </div>
               </noscript>
 
@@ -1508,7 +1584,7 @@
 
           <div class="rate-disclaimer">
             <span>注：价格随汇率波动，以实际报价为准。</span>
-            <span>点击上方叠卡或右上角标签可切换 ChatGPT / Gemini</span>
+            <span>点击上方叠卡或右上角标签可切换 ChatGPT / Gemini / Grok</span>
           </div>
         </div>
 
@@ -1854,12 +1930,17 @@
         })(copyBtns[i]);
       }
 
-      // Interactive ChatGPT <-> Gemini Stacked Wallet Deck (Official Logos & Brand Palettes)
+      // Interactive ChatGPT / Gemini / Grok 3-Layer Stacked Wallet Deck
       var OPENAI_PATH = "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z";
       var GEMINI_PATH = "M141.201 4.886c2.282-6.17 11.042-6.071 13.184.148l5.985 17.37a184.004 184.004 0 0 0 111.257 113.049l19.304 6.997c6.143 2.227 6.156 10.91.02 13.155l-19.35 7.082a184.001 184.001 0 0 0-109.495 109.385l-7.573 20.629c-2.241 6.105-10.869 6.121-13.133.025l-7.908-21.296a184 184 0 0 0-109.02-108.658l-19.698-7.239c-6.102-2.243-6.118-10.867-.025-13.132l20.083-7.467A183.998 183.998 0 0 0 133.291 26.28l7.91-21.394Z";
+      var GROK_PATH = "M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815";
 
       function buildOpenAiSvg(size) {
         return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="' + OPENAI_PATH + '"/></svg>';
+      }
+
+      function buildGrokSvg(size) {
+        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"><path d="' + GROK_PATH + '"/></svg>';
       }
 
       function buildGeminiSvg(size, uid) {
@@ -1916,14 +1997,47 @@
             { id: "gem-u5", name: "Ultra 5x", badge: "月付", price: "￥720", unit: "/月", desc: "高阶多任务与进阶配额" },
             { id: "gem-u20", name: "Ultra 20x", badge: "月付", price: "￥1,400", unit: "/月", desc: "顶配超大额度与重度创作" }
           ]
+        },
+        grok: {
+          key: "grok",
+          badgeCls: "is-grok",
+          title: "Grok 充值",
+          shortName: "Grok",
+          sub: "质保订阅",
+          startPrice: "￥228/月起",
+          guarantee: "质保订阅",
+          colsClass: "cols-3",
+          iconHtml: buildGrokSvg(20),
+          backIconHtml: buildGrokSvg(15),
+          plans: [
+            { id: "grok-premium", name: "Premium", badge: "月付", price: "￥228", unit: "/月", desc: "" },
+            { id: "grok-super", name: "Super", badge: "月付", price: "￥728", unit: "/月", desc: "" },
+            { id: "grok-ultra", name: "Ultra", badge: "月付", price: "￥1,488", unit: "/月", desc: "" }
+          ]
         }
       };
 
+      var BACK_ORDER = {
+        chatgpt: ["grok", "gemini"],
+        gemini: ["grok", "chatgpt"],
+        grok: ["gemini", "chatgpt"]
+      };
+
       var deckEl = document.getElementById("rechargeDeck");
-      var backBtn = document.getElementById("walletBack");
-      var backIconEl = document.getElementById("backIcon");
-      var backNameEl = document.getElementById("backName");
-      var backPriceEl = document.getElementById("backPrice");
+      var backSlots = [
+        {
+          btn: document.getElementById("walletBack0"),
+          icon: document.getElementById("backIcon0"),
+          name: document.getElementById("backName0"),
+          price: document.getElementById("backPrice0")
+        },
+        {
+          btn: document.getElementById("walletBack1"),
+          icon: document.getElementById("backIcon1"),
+          name: document.getElementById("backName1"),
+          price: document.getElementById("backPrice1")
+        }
+      ];
       var frontEl = document.getElementById("walletFront");
       var frontIconEl = document.getElementById("frontIcon");
       var frontTitleEl = document.getElementById("frontTitle");
@@ -1936,7 +2050,7 @@
       var provTabs = document.querySelectorAll("[data-switch]");
 
       var currentProvider = "chatgpt";
-      var selectedPlanByProvider = { chatgpt: "gpt-plus", gemini: "gem-pro" };
+      var selectedPlanByProvider = { chatgpt: "gpt-plus", gemini: "gem-pro", grok: "grok-premium" };
 
       function syncTicket(prov, plan) {
         if (!prov || !plan) return;
@@ -1968,7 +2082,7 @@
                 '<span class="plan-price">' + pl.price + '</span>' +
                 '<span class="plan-unit">' + pl.unit + '</span>' +
               '</div>' +
-              '<div class="plan-desc">' + pl.desc + '</div>' +
+              (pl.desc ? '<div class="plan-desc">' + pl.desc + '</div>' : '') +
             '</button>';
         }
         planGridEl.innerHTML = html;
@@ -2000,15 +2114,23 @@
         if (!PROVIDERS[nextKey] || !deckEl) return;
         currentProvider = nextKey;
         var front = PROVIDERS[nextKey];
-        var back = PROVIDERS[nextKey === "chatgpt" ? "gemini" : "chatgpt"];
+        var backKeys = BACK_ORDER[nextKey] || [];
 
         deckEl.setAttribute("data-provider", nextKey);
-        if (backIconEl) {
-          backIconEl.className = "prov-badge " + back.badgeCls;
-          backIconEl.innerHTML = back.backIconHtml;
+        for (var b = 0; b < backSlots.length; b++) {
+          var bk = PROVIDERS[backKeys[b]];
+          var slot = backSlots[b];
+          if (bk && slot.btn) {
+            slot.btn.setAttribute("data-target", bk.key);
+            slot.btn.setAttribute("aria-label", "点击切换 " + bk.shortName);
+            if (slot.icon) {
+              slot.icon.className = "prov-badge " + bk.badgeCls;
+              slot.icon.innerHTML = bk.backIconHtml;
+            }
+            if (slot.name) slot.name.textContent = bk.shortName;
+            if (slot.price) slot.price.textContent = bk.startPrice;
+          }
         }
-        if (backNameEl) backNameEl.textContent = back.shortName;
-        if (backPriceEl) backPriceEl.textContent = back.startPrice;
         if (frontIconEl) {
           frontIconEl.className = "prov-badge " + front.badgeCls;
           frontIconEl.innerHTML = front.iconHtml;
@@ -2032,10 +2154,16 @@
         }
       }
 
-      if (backBtn) {
-        backBtn.addEventListener("click", function () {
-          switchProvider(currentProvider === "chatgpt" ? "gemini" : "chatgpt", true);
-        });
+      for (var bs = 0; bs < backSlots.length; bs++) {
+        (function (slot) {
+          if (!slot.btn) return;
+          slot.btn.addEventListener("click", function () {
+            var target = slot.btn.getAttribute("data-target");
+            if (target && target !== currentProvider) {
+              switchProvider(target, true);
+            }
+          });
+        })(backSlots[bs]);
       }
       for (var t2 = 0; t2 < provTabs.length; t2++) {
         (function (tab) {
