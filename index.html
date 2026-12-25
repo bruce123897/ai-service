@@ -629,6 +629,18 @@
       grid-template-columns: repeat(4, 1fr);
     }
 
+    .plan-grid.cols-5 {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .plan-grid.cols-5 .plan-card:nth-child(-n+3) {
+      grid-column: span 2;
+    }
+
+    .plan-grid.cols-5 .plan-card:nth-child(n+4) {
+      grid-column: span 3;
+    }
+
     .plan-grid.cols-3 {
       grid-template-columns: repeat(3, 1fr);
     }
@@ -1292,8 +1304,16 @@
 
     /* Responsive */
     @media (max-width: 860px) {
-      .plan-grid.cols-4 {
+      .plan-grid.cols-4,
+      .plan-grid.cols-5 {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .plan-grid.cols-5 .plan-card:nth-child(-n+3),
+      .plan-grid.cols-5 .plan-card:nth-child(n+4) {
+        grid-column: span 1;
+      }
+      .plan-grid.cols-5 .plan-card:first-child {
+        grid-column: 1 / -1;
       }
       .svc-grid {
         grid-template-columns: 1fr;
@@ -1369,7 +1389,8 @@
       .plan-grid.cols-3 {
         grid-template-columns: 1fr;
       }
-      .plan-grid.cols-4 {
+      .plan-grid.cols-4,
+      .plan-grid.cols-5 {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
       }
@@ -1505,7 +1526,18 @@
             </div>
 
             <div class="wallet-body">
-              <div class="plan-grid cols-4" id="planGrid" role="radiogroup" aria-label="选择充值档位">
+              <div class="plan-grid cols-5" id="planGrid" role="radiogroup" aria-label="选择充值档位">
+                <button type="button" class="plan-card" role="radio" aria-checked="false" data-plan="gpt-plus-acc">
+                  <div class="plan-top">
+                    <span class="plan-name">Plus 成品号</span>
+                    <span class="plan-badge">成品号</span>
+                  </div>
+                  <div class="plan-price-row">
+                    <span class="plan-price">￥98</span>
+                    <span class="plan-unit">/个</span>
+                  </div>
+                  <div class="plan-desc">30 天订阅</div>
+                </button>
                 <button type="button" class="plan-card selected" role="radio" aria-checked="true" data-plan="gpt-plus">
                   <div class="plan-top">
                     <span class="plan-name">Plus</span>
@@ -1572,7 +1604,7 @@
                   <div class="ticket-val">
                     <span id="selectedPlanName">ChatGPT Plus</span>
                     <span class="ticket-dot" aria-hidden="true">·</span>
-                    <strong id="selectedPlanPrice">￥135</strong><span class="ticket-unit">/月</span>
+                    <strong id="selectedPlanPrice">￥135</strong><span class="ticket-unit" id="selectedPlanUnit">/月</span>
                   </div>
                 </div>
                 <button type="button" class="ticket-btn" id="ticketCopyBtn" data-copy-wx data-copy-note="ChatGPT Plus（￥135/月）">
@@ -1969,12 +2001,13 @@
           title: "ChatGPT 充值",
           shortName: "ChatGPT",
           sub: "独立账号正规直充 · 质保订阅 30 天（掉订阅按天数补差价）",
-          startPrice: "￥135/月起",
+          startPrice: "￥98起",
           guarantee: "一卡一充 · 质保订阅 30 天（掉订阅按天数补差价）· 含 7 天订阅问题免费咨询",
-          colsClass: "cols-4",
+          colsClass: "cols-5",
           iconHtml: buildOpenAiSvg(21),
           backIconHtml: buildOpenAiSvg(16),
           plans: [
+            { id: "gpt-plus-acc", name: "Plus 成品号", badge: "成品号", price: "￥98", unit: "/个", desc: "30 天订阅" },
             { id: "gpt-plus", name: "Plus", badge: "主力", price: "￥135", unit: "/月", desc: "日常高频 · 常规 5 分钟内充好" },
             { id: "gpt-pro100", name: "Pro 100", badge: "进阶", price: "￥680", unit: "/月", desc: "面向更大额度与多任务需求" },
             { id: "gpt-pro200", name: "Pro 200", badge: "高阶", price: "￥1,280", unit: "/月", desc: "深度科研与重度工作流" },
@@ -2046,6 +2079,7 @@
       var guaranteeEl = document.getElementById("guaranteeText");
       var selNameEl = document.getElementById("selectedPlanName");
       var selPriceEl = document.getElementById("selectedPlanPrice");
+      var selUnitEl = document.getElementById("selectedPlanUnit");
       var ticketBtn = document.getElementById("ticketCopyBtn");
       var provTabs = document.querySelectorAll("[data-switch]");
 
@@ -2057,6 +2091,7 @@
         var fullName = prov.shortName + " " + plan.name;
         if (selNameEl) selNameEl.textContent = fullName;
         if (selPriceEl) selPriceEl.textContent = plan.price;
+        if (selUnitEl) selUnitEl.textContent = plan.unit;
         if (ticketBtn) {
           ticketBtn.setAttribute("data-copy-note", fullName + "（" + plan.price + plan.unit + "）");
         }
