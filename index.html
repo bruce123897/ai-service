@@ -1909,7 +1909,7 @@
             <div class="faq-panel">
               <div class="faq-inner">
                 <div class="faq-body">
-                  是否需要账号密码依照具体情况而定，直接充进你的独立账号，按指引操作即可，常规 5 分钟内完成。
+                  请自行登录账号，切勿向客服或群聊发送密码、验证码或登录凭证。按页面指引操作，通常 5 分钟内完成。
                 </div>
               </div>
             </div>
@@ -2084,22 +2084,16 @@
       }
 
       function markBtnCopied(btn) {
-        var origHtml = btn.getAttribute("data-orig-html");
-        if (!origHtml) {
-          origHtml = btn.innerHTML;
-          btn.setAttribute("data-orig-html", origHtml);
-        }
-        var baseCls = btn.getAttribute("data-base-cls");
-        if (!baseCls) {
-          baseCls = btn.className;
-          btn.setAttribute("data-base-cls", baseCls);
-        }
-        btn.className = baseCls + " copied";
-        btn.innerHTML = "<span>✓ 已复制 " + QQ_GROUP_ID + "</span>";
-        if (btn._copyTimer) clearTimeout(btn._copyTimer);
+        if (!btn._copyOriginal) btn._copyOriginal = Array.from(btn.childNodes);
+        var feedback = document.createElement("span");
+        feedback.textContent = "✓ 已复制 " + QQ_GROUP_ID;
+        btn.classList.add("copied");
+        btn.replaceChildren(feedback);
+        clearTimeout(btn._copyTimer);
         btn._copyTimer = setTimeout(function () {
-          btn.className = baseCls;
-          btn.innerHTML = origHtml;
+          btn.classList.remove("copied");
+          btn.replaceChildren(...btn._copyOriginal);
+          btn._copyOriginal = null;
           btn._copyTimer = null;
         }, 1800);
         var note = btn.getAttribute("data-copy-note");
@@ -2140,35 +2134,18 @@
       }
 
       // Interactive ChatGPT / Gemini / Grok 3-Layer Stacked Wallet Deck
-      var OPENAI_PATH = "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z";
-      var GEMINI_PATH = "M141.201 4.886c2.282-6.17 11.042-6.071 13.184.148l5.985 17.37a184.004 184.004 0 0 0 111.257 113.049l19.304 6.997c6.143 2.227 6.156 10.91.02 13.155l-19.35 7.082a184.001 184.001 0 0 0-109.495 109.385l-7.573 20.629c-2.241 6.105-10.869 6.121-13.133.025l-7.908-21.296a184 184 0 0 0-109.02-108.658l-19.698-7.239c-6.102-2.243-6.118-10.867-.025-13.132l20.083-7.467A183.998 183.998 0 0 0 133.291 26.28l7.91-21.394Z";
-      var GROK_PATH = "M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815";
+      // Capture the three original inline SVGs before switching any slot.
+      var iconTemplates = {
+        chatgpt: document.querySelector("#frontIcon svg"),
+        gemini: document.querySelector("#backIcon1 svg"),
+        grok: document.querySelector("#backIcon0 svg")
+      };
 
-      function buildOpenAiSvg(size) {
-        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="' + OPENAI_PATH + '"/></svg>';
-      }
-
-      function buildGrokSvg(size) {
-        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"><path d="' + GROK_PATH + '"/></svg>';
-      }
-
-      function buildGeminiSvg(size, uid) {
-        return (
-          '<svg width="' + size + '" height="' + size + '" viewBox="0 0 296 298" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-              '<clipPath id="gc_' + uid + '"><path d="' + GEMINI_PATH + '"/></clipPath>' +
-              '<radialGradient id="gr_' + uid + '" cx="32%" cy="18%" r="48%"><stop offset="0%" stop-color="#FA4340"/><stop offset="100%" stop-color="#FA4340" stop-opacity="0"/></radialGradient>' +
-              '<radialGradient id="gy_' + uid + '" cx="13%" cy="53%" r="48%"><stop offset="0%" stop-color="#F6C013"/><stop offset="100%" stop-color="#F6C013" stop-opacity="0"/></radialGradient>' +
-              '<radialGradient id="gg_' + uid + '" cx="38%" cy="86%" r="50%"><stop offset="0%" stop-color="#14BB69"/><stop offset="100%" stop-color="#14BB69" stop-opacity="0"/></radialGradient>' +
-            '</defs>' +
-            '<g clip-path="url(#gc_' + uid + ')">' +
-              '<rect width="296" height="298" fill="#3186FF"/>' +
-              '<rect width="296" height="298" fill="url(#gr_' + uid + ')"/>' +
-              '<rect width="296" height="298" fill="url(#gy_' + uid + ')"/>' +
-              '<rect width="296" height="298" fill="url(#gg_' + uid + ')"/>' +
-            '</g>' +
-          '</svg>'
-        );
+      function providerIcon(key, size) {
+        var svg = iconTemplates[key].cloneNode(true);
+        svg.setAttribute("width", size);
+        svg.setAttribute("height", size);
+        return svg;
       }
 
       var PROVIDERS = {
@@ -2181,8 +2158,8 @@
           startPrice: "￥98起",
           guarantee: "一卡一充 · 质保订阅 30 天（掉订阅按天数补差价）· 含 7 天订阅问题免费咨询",
           colsClass: "cols-5",
-          iconHtml: buildOpenAiSvg(21),
-          backIconHtml: buildOpenAiSvg(16),
+          iconSize: 21,
+          backIconSize: 16,
           plans: [
             { id: "gpt-plus-acc", name: "Plus 成品号", badge: "成品号", price: "￥98", unit: "/个", desc: "30 天订阅" },
             { id: "gpt-plus", name: "Plus", badge: "主力", price: "￥135", unit: "/月", desc: "日常高频 · 常规 5 分钟内充好" },
@@ -2200,8 +2177,8 @@
           startPrice: "￥138/月起",
           guarantee: "质保订阅 30 天 · 掉订阅按天数补差价 · 含 7 天订阅问题免费咨询",
           colsClass: "cols-3",
-          iconHtml: buildGeminiSvg(22, "front"),
-          backIconHtml: buildGeminiSvg(16, "back"),
+          iconSize: 22,
+          backIconSize: 16,
           plans: [
             { id: "gem-pro", name: "Pro", badge: "月付", price: "￥138", unit: "/月", desc: "日常主力 · 官方月付订阅" },
             { id: "gem-u5", name: "Ultra 5x", badge: "月付", price: "￥698", unit: "/月", desc: "高阶多任务与进阶配额" },
@@ -2217,8 +2194,8 @@
           startPrice: "￥228/月起",
           guarantee: "质保订阅 30 天 · 掉订阅按天数补差价 · 含 7 天订阅问题免费咨询",
           colsClass: "cols-3",
-          iconHtml: buildGrokSvg(20),
-          backIconHtml: buildGrokSvg(15),
+          iconSize: 20,
+          backIconSize: 15,
           plans: [
             { id: "grok-premium", name: "Premium", badge: "月付", price: "￥228", unit: "/月", desc: "" },
             { id: "grok-super", name: "Super", badge: "月付", price: "￥728", unit: "/月", desc: "" },
@@ -2274,30 +2251,37 @@
         }
       }
 
+      function planElement(tag, className, text) {
+        var el = document.createElement(tag);
+        el.className = className;
+        if (text != null) el.textContent = text;
+        return el;
+      }
+
       function renderPlans(prov) {
         if (!planGridEl) return;
         planGridEl.className = "plan-grid " + prov.colsClass;
         var activeId = selectedPlanByProvider[prov.key] || prov.plans[0].id;
-        var html = "";
+        var fragment = document.createDocumentFragment();
         var activePlan = prov.plans[0];
         for (var idx = 0; idx < prov.plans.length; idx++) {
           var pl = prov.plans[idx];
           var isSel = pl.id === activeId;
           if (isSel) activePlan = pl;
-          html +=
-            '<button type="button" class="plan-card' + (isSel ? " selected" : "") + '" role="radio" aria-checked="' + (isSel ? "true" : "false") + '" data-plan="' + pl.id + '">' +
-              '<div class="plan-top">' +
-                '<span class="plan-name">' + pl.name + '</span>' +
-                '<span class="plan-badge">' + pl.badge + '</span>' +
-              '</div>' +
-              '<div class="plan-price-row">' +
-                '<span class="plan-price">' + pl.price + '</span>' +
-                '<span class="plan-unit">' + pl.unit + '</span>' +
-              '</div>' +
-              (pl.desc ? '<div class="plan-desc">' + pl.desc + '</div>' : '') +
-            '</button>';
+          var button = planElement("button", isSel ? "plan-card selected" : "plan-card");
+          button.type = "button";
+          button.setAttribute("role", "radio");
+          button.setAttribute("aria-checked", String(isSel));
+          button.dataset.plan = pl.id;
+          var top = planElement("div", "plan-top");
+          top.append(planElement("span", "plan-name", pl.name), planElement("span", "plan-badge", pl.badge));
+          var price = planElement("div", "plan-price-row");
+          price.append(planElement("span", "plan-price", pl.price), planElement("span", "plan-unit", pl.unit));
+          button.append(top, price);
+          if (pl.desc) button.append(planElement("div", "plan-desc", pl.desc));
+          fragment.append(button);
         }
-        planGridEl.innerHTML = html;
+        planGridEl.replaceChildren(fragment);
         syncTicket(prov, activePlan);
 
         var cards = planGridEl.querySelectorAll(".plan-card");
@@ -2337,7 +2321,7 @@
             slot.btn.setAttribute("aria-label", "点击切换 " + bk.shortName);
             if (slot.icon) {
               slot.icon.className = "prov-badge " + bk.badgeCls;
-              slot.icon.innerHTML = bk.backIconHtml;
+              slot.icon.replaceChildren(providerIcon(bk.key, bk.backIconSize));
             }
             if (slot.name) slot.name.textContent = bk.shortName;
             if (slot.price) slot.price.textContent = bk.startPrice;
@@ -2345,7 +2329,7 @@
         }
         if (frontIconEl) {
           frontIconEl.className = "prov-badge " + front.badgeCls;
-          frontIconEl.innerHTML = front.iconHtml;
+          frontIconEl.replaceChildren(providerIcon(front.key, front.iconSize));
         }
         if (frontTitleEl) frontTitleEl.textContent = front.title;
         if (frontSubEl) frontSubEl.textContent = front.sub;
