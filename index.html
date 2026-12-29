@@ -5,7 +5,8 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bruce · 个人 AI 订阅与配置服务</title>
-  <meta name="description" content="ChatGPT、Gemini 与 Grok 独立账号正规直充、ChatGPT 一条龙远程配置、AI 使用疑难排错。累计真实交付 60+ 单。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141416'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23faf9f6'/%3E%3C/svg%3E" />
+  <meta name="description" content="ChatGPT、Gemini 与 Grok 独立账号正规直充、ChatGPT 手机号验证与 AI 使用疑难排错。累计真实交付 60+ 单。" />
   <style>
     :root {
       --bg: #faf9f6;
@@ -1239,6 +1240,23 @@
       color: var(--ink-3);
     }
 
+    .cta-qr-link {
+      appearance: none;
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--ink);
+      font-size: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .cta-qr-link:hover {
+      opacity: 0.75;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1253,6 +1271,122 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* QQ Group Modal */
+    .qq-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 22, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+
+    .qq-modal-backdrop.open {
+      display: flex;
+    }
+
+    .qq-modal {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(20, 20, 22, 0.18);
+      padding: 22px 22px 20px;
+      text-align: center;
+    }
+
+    .qq-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .qq-modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .qq-modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .qq-modal-close:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .qq-modal-qr {
+      display: block;
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .qq-modal-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .qq-modal-copy {
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qq-modal-copy:hover {
+      opacity: 0.9;
+    }
+
+    .qq-modal-copy.copied {
+      background: var(--ok);
     }
 
     /* Scroll reveal (smooth progressive enhancement) */
@@ -1293,7 +1427,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
-      z-index: 60;
+      z-index: 95;
       white-space: nowrap;
     }
 
@@ -1423,9 +1557,10 @@
         <a href="#trust">服务保障</a>
         <a href="#stories">真实交付</a>
         <a href="#faq">常见问答</a>
+        <a href="https://shop.bruceshao.cv" target="_blank" rel="noopener">自助商城</a>
       </nav>
-      <button type="button" class="nav-cta" data-copy-wx>
-        <span>复制微信</span>
+      <button type="button" class="nav-cta" data-open-qq-modal>
+        <span>QQ 售后群</span>
       </button>
     </div>
   </header>
@@ -1440,14 +1575,14 @@
         </div>
         <h1 class="hero-title reveal in-view">把 AI 用顺手，<br />省下反复折腾的时间。</h1>
         <p class="hero-desc reveal in-view">
-          专注 ChatGPT、Gemini 与 Grok 独立账号正规直充、从零远程配置以及日常使用排错，把稳定、响应与售后做进整个订阅周期。
+          专注 ChatGPT、Gemini 与 Grok 独立账号正规直充、手机号验证以及日常使用排错，把稳定、响应与售后做进整个订阅周期。
         </p>
         <div class="hero-actions reveal in-view">
-          <button type="button" class="btn-primary" data-copy-wx>
+          <button type="button" class="btn-primary" data-copy-qq>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            <span>复制微信号：<span class="mono">bruce_jaychou</span></span>
+            <span>复制 QQ 售后群：<span class="mono">920088055</span></span>
           </button>
-          <a class="btn-secondary" href="#services">查看服务与收费</a>
+          <a class="btn-secondary" href="https://shop.bruceshao.cv" target="_blank" rel="noopener">前往自助发卡商城 →</a>
         </div>
 
         <div class="trust-strip reveal in-view">
@@ -1607,8 +1742,8 @@
                     <strong id="selectedPlanPrice">￥135</strong><span class="ticket-unit" id="selectedPlanUnit">/月</span>
                   </div>
                 </div>
-                <button type="button" class="ticket-btn" id="ticketCopyBtn" data-copy-wx data-copy-note="ChatGPT Plus（￥135/月）">
-                  <span>复制微信咨询此方案</span>
+                <button type="button" class="ticket-btn" id="ticketCopyBtn" data-copy-qq data-copy-note="ChatGPT Plus（￥135/月）">
+                  <span>复制 QQ 群号咨询此方案</span>
                 </button>
               </div>
             </div>
@@ -1625,43 +1760,14 @@
             <div>
               <div class="svc-top">
                 <span class="svc-index">02</span>
-                <span class="svc-price">￥268 / 全包</span>
-              </div>
-              <h3 class="svc-title">ChatGPT 一条龙</h3>
-              <p class="svc-lead">适合从零上手，约 20 分钟即可使用。</p>
-              <ul class="svc-list">
-                <li>
-                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
-                  <span>全程 UU 远程一对一配置</span>
-                </li>
-                <li>
-                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
-                  <span>含 1 个月官方会员与电脑端调试</span>
-                </li>
-                <li>
-                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
-                  <span>提供日常使用指导</span>
-                </li>
-                <li>
-                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
-                  <span>含 7 天订阅免费咨询与 30 天质保</span>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="svc-card reveal">
-            <div>
-              <div class="svc-top">
-                <span class="svc-index">03</span>
                 <span class="svc-price">￥28.8 / 半小时</span>
               </div>
-              <h3 class="svc-title">AI 疑难杂症咨询 / 排错</h3>
+              <h3 class="svc-title">AI 问题咨询 / 疑难排错</h3>
               <p class="svc-lead">登录报错、客户端异常或使用疑问，按时间协助排查。</p>
               <ul class="svc-list">
                 <li>
                   <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
-                  <span>微信咨询或 UU 远程同价</span>
+                  <span>QQ 售后群咨询或 UU 远程同价</span>
                 </li>
                 <li>
                   <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
@@ -1678,11 +1784,40 @@
               </ul>
             </div>
           </article>
+
+          <article class="svc-card reveal">
+            <div>
+              <div class="svc-top">
+                <span class="svc-index">03</span>
+                <span class="svc-price">￥10 / 次</span>
+              </div>
+              <h3 class="svc-title">ChatGPT 手机号验证</h3>
+              <p class="svc-lead">适用于账号注册与功能开启验证，支持人工现货秒发。</p>
+              <ul class="svc-list">
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>单做 ￥10，搭配 Plus 套餐合计 ￥140</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>常规几分钟内完成，进群联系群主办理</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>可同步咨询谷歌账号代注册等配套服务</span>
+                </li>
+                <li>
+                  <svg class="check-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
+                  <span>透明报价，无隐形收费</span>
+                </li>
+              </ul>
+            </div>
+          </article>
         </div>
 
         <div class="svc-note reveal">
           <div class="svc-note-row">
-            <span><strong>配套可选：</strong>ChatGPT 手机号验证（单做 ￥10 / 配 Plus 合计 ￥140）· 谷歌账号代注册 · 可开正规发票。</span>
+            <span><strong>配套与商城：</strong>谷歌账号代注册 · 可开正规发票 · 线上自助发卡请访问 <a href="https://shop.bruceshao.cv" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">shop.bruceshao.cv</a>。</span>
             <span><strong>对接对象：</strong>个人工作者 · 公司团队 · 高校课题组。</span>
           </div>
         </div>
@@ -1747,10 +1882,10 @@
 
             <div class="story-card reveal">
               <div class="story-meta">
-                <span class="story-tag">一条龙远程 · 一次调通</span>
-                <span>￥268 全包版</span>
+                <span class="story-tag">远程排错协助 · 一次调通</span>
+                <span>AI 疑难排查</span>
               </div>
-              <p class="story-quote">客户此前自行按网上教程折腾屡次卡壳，选择远程一条龙后约 30 分钟一次配齐客户端、基础设置与 Plus 会员，直接顺利上手。</p>
+              <p class="story-quote">客户此前自行按网上教程折腾屡次卡壳，选择远程排查协助后约 30 分钟一次配齐客户端、基础设置与 Plus 会员，直接顺利上手。</p>
             </div>
           </div>
         </div>
@@ -1796,7 +1931,7 @@
 
           <div class="faq-item reveal">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>￥28.8 / 半小时的咨询与排错怎么预约？包解决吗？</span>
+              <span>￥28.8 / 半小时的咨询与排错怎么办理？包解决吗？</span>
               <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"></path></svg>
             </button>
             <div class="faq-panel">
@@ -1844,15 +1979,15 @@
       <div class="container">
         <div class="cta-box reveal">
           <div>
-            <h2 class="cta-title">需要代充、一条龙或排错？</h2>
-            <p class="cta-desc">面向个人工作者、公司与高校课题组，说明需求后会第一时间回复。</p>
+            <h2 class="cta-title">需要代充、手机号验证或排错？</h2>
+            <p class="cta-desc">面向个人工作者、公司与高校课题组，加入 QQ 售后群联系群主，人工现货秒发、第一时间响应。</p>
           </div>
           <div class="cta-right">
-            <button type="button" class="cta-copy" data-copy-wx>
-              <span>微信号：<span class="mono">bruce_jaychou</span></span>
+            <button type="button" class="cta-copy" data-copy-qq>
+              <span>QQ 售后群：<span class="mono">920088055</span></span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             </button>
-            <span class="cta-hint">点击一键复制 · 添加时备注「代充 / 一条龙 / 咨询」</span>
+            <span class="cta-hint">点击一键复制群号 · <button type="button" class="cta-qr-link" data-open-qq-modal>扫码进群（AI售后服务交流群）</button></span>
           </div>
         </div>
       </div>
@@ -1862,21 +1997,63 @@
   <footer>
     <div class="container footer-inner">
       <span>© 2026 Bruce · 个人 AI 订阅与配置服务</span>
-      <span>微信号：<span class="mono">bruce_jaychou</span></span>
+      <span class="footer-links">
+        <span>QQ 售后群：<span class="mono">920088055</span></span>
+        <span>·</span>
+        <a href="https://shop.bruceshao.cv" target="_blank" rel="noopener">自助发卡商城</a>
+        <span>·</span>
+        <a href="https://cdk.bruceshao.cv" target="_blank" rel="noopener">自助兑换中心</a>
+      </span>
     </div>
   </footer>
+
+  <div class="qq-modal-backdrop" id="qqModal" role="dialog" aria-modal="true" aria-labelledby="qqModalTitle">
+    <div class="qq-modal">
+      <div class="qq-modal-head">
+        <h3 id="qqModalTitle">AI售后服务交流群</h3>
+        <button type="button" class="qq-modal-close" id="qqModalClose" aria-label="关闭">&times;</button>
+      </div>
+      <img class="qq-modal-qr" src="assets/qq-qr.jpg" alt="QQ 售后群二维码：AI售后服务交流群 920088055" width="530" height="635" />
+      <p class="qq-modal-desc">打开 QQ 扫一扫或搜索群号 <strong class="mono">920088055</strong>，进群联系群主办理人工现货秒发与售后支持。</p>
+      <button type="button" class="qq-modal-copy" data-copy-qq>复制群号：920088055</button>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      var WECHAT_ID = "bruce_jaychou";
+      var QQ_GROUP_ID = "920088055";
       var toastEl = document.getElementById("toast");
       var topNav = document.getElementById("topNav");
+      var qqModal = document.getElementById("qqModal");
+      var qqModalClose = document.getElementById("qqModalClose");
       var toastTimer = null;
 
       // Enable reveal transitions safely after JS starts
       document.documentElement.className = "js-ready";
+
+      function openQqModal() {
+        if (qqModal) qqModal.className = "qq-modal-backdrop open";
+      }
+
+      function closeQqModal() {
+        if (qqModal) qqModal.className = "qq-modal-backdrop";
+      }
+
+      var modalTriggers = document.querySelectorAll("[data-open-qq-modal]");
+      for (var mt = 0; mt < modalTriggers.length; mt++) {
+        modalTriggers[mt].addEventListener("click", openQqModal);
+      }
+      if (qqModalClose) qqModalClose.addEventListener("click", closeQqModal);
+      if (qqModal) {
+        qqModal.addEventListener("click", function (e) {
+          if (e.target === qqModal) closeQqModal();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeQqModal();
+      });
 
       function showToast(msg) {
         if (!toastEl) return;
@@ -1918,7 +2095,7 @@
           btn.setAttribute("data-base-cls", baseCls);
         }
         btn.className = baseCls + " copied";
-        btn.innerHTML = "<span>✓ 已复制 " + WECHAT_ID + "</span>";
+        btn.innerHTML = "<span>✓ 已复制 " + QQ_GROUP_ID + "</span>";
         if (btn._copyTimer) clearTimeout(btn._copyTimer);
         btn._copyTimer = setTimeout(function () {
           btn.className = baseCls;
@@ -1927,37 +2104,37 @@
         }, 1800);
         var note = btn.getAttribute("data-copy-note");
         if (note) {
-          showToast("微信号已复制：" + WECHAT_ID + "（可备注：" + note + "）");
+          showToast("QQ 售后群号已复制：" + QQ_GROUP_ID + "（进群咨询：" + note + "）");
         } else {
-          showToast("微信号已复制：" + WECHAT_ID + "，去微信粘贴添加即可");
+          showToast("QQ 售后群号已复制：" + QQ_GROUP_ID + "，打开 QQ 搜索加群即可");
         }
       }
 
-      function handleCopyWechat(btn) {
+      function handleCopyQq(btn) {
         if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === "function") {
           try {
-            navigator.clipboard.writeText(WECHAT_ID).then(
+            navigator.clipboard.writeText(QQ_GROUP_ID).then(
               function () { markBtnCopied(btn); },
               function () {
-                if (fallbackCopy(WECHAT_ID)) markBtnCopied(btn);
-                else showToast("微信号：" + WECHAT_ID + "（请手动复制）");
+                if (fallbackCopy(QQ_GROUP_ID)) markBtnCopied(btn);
+                else showToast("QQ 售后群号：" + QQ_GROUP_ID + "（请手动复制）");
               }
             );
             return;
           } catch (e) {}
         }
-        if (fallbackCopy(WECHAT_ID)) {
+        if (fallbackCopy(QQ_GROUP_ID)) {
           markBtnCopied(btn);
         } else {
-          showToast("微信号：" + WECHAT_ID + "（请手动复制）");
+          showToast("QQ 售后群号：" + QQ_GROUP_ID + "（请手动复制）");
         }
       }
 
-      var copyBtns = document.querySelectorAll("[data-copy-wx]");
+      var copyBtns = document.querySelectorAll("[data-copy-qq]");
       for (var i = 0; i < copyBtns.length; i++) {
         (function (btn) {
           btn.addEventListener("click", function () {
-            handleCopyWechat(btn);
+            handleCopyQq(btn);
           });
         })(copyBtns[i]);
       }
